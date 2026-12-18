@@ -266,41 +266,44 @@ body{margin:0;background:var(--bg);overflow:hidden}
 
 /* 囚人(マグショット/収容記録): 動きなし・シンプル。灰色の壁、手打ちタイプ、紙の記録カード */
 .stage[data-style="prison"]{
-  --pk:#15181b;--pp:#efeadb;--po:#b3261e;
-  --y:var(--po);--y2:#e9857c;--r:var(--po);--k:var(--pk);--w:var(--pp);
-  --bgA:#b4c6d2;--bgB:#9fb4c2;--bgC:#869cab;--light1:#c3d2dc;--light2:#a5b9c6;--light3:#8aa0af;
-  --tag-bg:var(--pp);--tag-fg:var(--pk);--tag-sm:#7a7a72;--on-bg:var(--pk);--on-fg:var(--pp);--on-sm-bg:var(--po);--on-sm-fg:#fff;
+  --pk:#15181b;--pp:#e6e5e0;--po:#f2efe6;--bd:#15181b;
+  --y:var(--po);--y2:#cfcdc4;--r:var(--po);--k:var(--pk);--w:var(--pp);
+  --bgA:#f1f1ef;--bgB:#e6e6e3;--bgC:#d9d9d6;--light1:#f4f4f2;--light2:#e6e6e3;--light3:#d9d9d6;
+  --tag-bg:var(--pp);--tag-fg:var(--pk);--tag-sm:#77776f;--on-bg:var(--pk);--on-fg:#f2efe6;--on-sm-bg:#f2efe6;--on-sm-fg:var(--pk);
   --tape-bg:var(--pp);--tape-fg:var(--pk);
-  --top-bg:var(--pk);--top-line:var(--pk);--alert-bg:var(--po);--alert-fg:#fff;--marq:var(--pp);
-  --panel:rgba(239,234,219,.97);--panel-fg:var(--pk);--panel-key:#7a2a24;--panel-p:#3b3d3f;--panel-line:rgba(21,24,27,.28);--panel-edge:var(--pk);--track:rgba(21,24,27,.14);--accent:var(--po);
-  --field-bg:#fbf8ee;--field-line:#b9b29c;--hint:#6d6e68;
-  --chip-bg:var(--pk);--chip-fg:var(--pp);--ctl-bg:var(--pp);--ctl-fg:var(--pk);--ctl-line:var(--pk);
+  --top-bg:var(--pk);--top-line:var(--pk);--alert-bg:#f2efe6;--alert-fg:var(--pk);--marq:var(--pp);
+  --panel:#15181b;--panel-fg:#f2efe6;--panel-key:#b9b7ad;--panel-p:#d9d7cd;--panel-line:rgba(242,239,230,.28);--panel-edge:#f2efe6;--track:rgba(242,239,230,.2);--accent:#f2efe6;
+  --field-bg:#23272b;--field-line:#6d7074;--hint:#a3a199;
+  --chip-bg:var(--pk);--chip-fg:#f2efe6;--ctl-bg:var(--pp);--ctl-fg:var(--pk);--ctl-line:var(--pk);
   --giant:#15181b;--giant-sh:0 0 0 transparent;--giant-skew:0deg;--brand-fg:var(--pk);--brand-sh:0 0 0 transparent;
-  --fill:linear-gradient(90deg,var(--po),#f08a45);--gskew:0deg;--cw:.9;--dw:700;--ei:normal;
+  --fill:linear-gradient(90deg,#f2efe6,#b9b7ad);--gskew:0deg;--cw:.9;--dw:700;--ei:normal;
   --tag-clip:none;--tag-radius:0;--panel-clip:none;--panel-radius:0;
   --bgy-clip:none;--petal-a:#fff;--petal-b:#fff;
   --disp:'Special Elite','Zen Kaku Gothic New','Noto Sans JP',monospace;--en:'Special Elite','Noto Sans JP',monospace;--body:'Zen Kaku Gothic New','Noto Sans JP',system-ui,sans-serif}
-/* 壁: 身長の目盛り線(うすく) */
-.stage[data-style="prison"] .bg-y{background:linear-gradient(180deg,#b9cad5,#9db2c0)}
-.stage[data-style="prison"] .bg-y::after{-webkit-mask-image:none;mask-image:none;opacity:1;background:
-  repeating-linear-gradient(0deg,transparent 0 13.2cqh,rgba(15,20,25,.9) 13.2cqh calc(13.2cqh + 3px)),
-  repeating-linear-gradient(0deg,transparent 0 6.6cqh,rgba(15,20,25,.7) 6.6cqh calc(6.6cqh + 2px)),
-  repeating-linear-gradient(0deg,transparent 0 1.1cqh,rgba(15,20,25,.2) 1.1cqh calc(1.1cqh + 1px))}
-.hl{position:absolute;right:2.4cqw;transform:translateY(-110%);font:700 max(11px,2.6cqmin)/1 'Special Elite',monospace;color:#0f1419;background:#b2c4d0;padding:0 .8cqmin;letter-spacing:.04em}
-/* 名札(ナンバーボード): キャラ絵より前、メニューより後ろ */
-.mugboard{position:absolute;right:11cqw;top:54cqh;width:36cqmin;box-sizing:border-box;background:#14171a;color:#f2efe6;border:.5cqmin solid #f2efe6;outline:.7cqmin solid #14171a;text-align:center;font-family:'Special Elite',monospace;padding:1.4cqmin 1cqmin 1.6cqmin;box-shadow:.6cqmin .8cqmin 1.4cqmin rgba(0,0,0,.4);pointer-events:none}
-.mugboard i{display:block;font-style:normal;font-size:max(9px,2.2cqmin);letter-spacing:.22em;opacity:.85}
-.mugboard b{display:block;font-weight:400;font-size:max(20px,6cqmin);line-height:1.05;letter-spacing:.03em;margin:.4cqmin 0}
-@container (max-aspect-ratio: 1/1){.mugboard{right:auto;left:50%;top:50cqh;width:38cqw;margin-left:-3cqw}}
-.stage[data-style="prison"] .giant{display:none}
-.stage[data-style="prison"] .tapes,.stage[data-style="prison"] .drips{display:none}
+/* 壁: 無地のグレー + 身長線(6インチごと・1フィートごと) */
+.stage[data-style="prison"] .bg-y{background:linear-gradient(180deg,#f4f4f2,#e4e4e1)}
+.stage[data-style="prison"] .bg-y::after{background:none}
+.hm,.hn{position:absolute;left:0;right:14cqmin;background:#0a0c0e}
+.hm{height:3px}.hn{height:2px;opacity:.75}
+.hl{position:absolute;right:.6cqmin;width:12cqmin;transform:translateY(-50%);text-align:center;font:700 max(12px,3.2cqmin)/1 'Special Elite',monospace;color:#0a0c0e;letter-spacing:0}
+.stage[data-style="prison"] .tapes,.stage[data-style="prison"] .drips,.stage[data-style="prison"] .giant{display:none}
 .stage[data-style="prison"] .top{border-bottom:0}
-.stage[data-style="prison"] .tag{font-weight:400;border-bottom:.25cqmin solid rgba(21,24,27,.55);letter-spacing:.02em}
-.stage[data-style="prison"] .item:not(.on) .tag small{display:none}
-.stage[data-style="prison"] .item.on .tag::before{content:'■';border:0;color:var(--po);font-size:3.6cqmin;line-height:1;margin-left:-1.4cqmin}
+.stage[data-style="school"] .alert{display:none}
+.stage[data-style="prison"] .ph{color:#15181b;border-color:rgba(21,24,27,.55)}
+.stage[data-style="prison"] .ph span{text-shadow:none}
+.stage[data-style="prison"] .tag{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-weight:400;border-bottom:.25cqmin solid rgba(21,24,27,.55);letter-spacing:.02em}
+.stage[data-style="prison"] .item.on .tag::before{content:'';border:0;width:8.6cqmin;height:5.3cqmin;margin:0 0 0 -2.2cqmin;background:url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2034%2021%22%3E%3Cg%20fill=%22%23f2efe6%22%3E%3Crect%20x=%223%22%20y=%223.2%22%20width=%2229%22%20height=%226.2%22%20rx=%221.1%22/%3E%3Crect%20x=%224.4%22%20y=%221.7%22%20width=%222.2%22%20height=%221.8%22/%3E%3Crect%20x=%2228.6%22%20y=%221.7%22%20width=%222%22%20height=%221.8%22/%3E%3Crect%20x=%223%22%20y=%229.4%22%20width=%2219%22%20height=%223%22/%3E%3Cpath%20d=%22M5.6%209.4H15L11.2%2020H4.2z%22/%3E%3C/g%3E%3Cpath%20d=%22M16%2012.4v3.6q0%201.4%201.4%201.4h3.2q1.4%200%201.4-1.4v-3.6%22%20fill=%22none%22%20stroke=%22%23f2efe6%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E') center/contain no-repeat}
 .stage[data-style="prison"] .name::before{content:'■ '}
 .stage[data-style="prison"] .chip,.stage[data-style="prison"] .cbtn{border-radius:0}
-.stage[data-style="prison"] .detail{border:.35cqmin solid var(--pk);box-shadow:.7cqmin .7cqmin 0 rgba(21,24,27,.35)}
+.stage[data-style="prison"][data-theme="black"]{--tag-bg:#15181b;--tag-fg:#f2efe6;--on-bg:#f2efe6;--on-fg:#15181b;--on-sm-bg:#15181b;--on-sm-fg:#f2efe6}
+.stage[data-style="prison"][data-theme="black"] .item.on .tag{box-shadow:0 0 0 .45cqmin #15181b}
+.stage[data-style="prison"][data-theme="black"] .item.on .tag::before{filter:invert(1)}
+.stage[data-style="prison"][data-theme="orange"]{--tag-bg:#e8590c;--tag-fg:#15181b;--on-bg:#15181b;--on-fg:#f2efe6;--on-sm-bg:#f2efe6;--on-sm-fg:#15181b;--alert-bg:#e8590c;--alert-fg:#15181b}
+.stage[data-style="prison"] .item:not(.on) .tag small{opacity:1;font-weight:700}
+.stage[data-style="prison"][data-theme="black"] .item:not(.on) .tag small{color:#d6d4ca}
+.stage[data-style="prison"][data-theme="orange"] .item:not(.on) .tag small{color:#15181b}
+/* 下の窓: マグショットのナンバーボード(黒地・白い縁・白文字) */
+.stage[data-style="prison"] .detail{border:.5cqmin solid #f2efe6;box-shadow:0 0 0 .7cqmin #15181b,.8cqmin 1cqmin 1.6cqmin rgba(0,0,0,.35)}
 
 /* 丸いボタン・チップ */
 .stage:is([data-style="school"],[data-style="alice"]) .chip{transform:none;border-radius:99px;padding:.8cqmin 2cqmin}
@@ -356,7 +359,12 @@ body{margin:0;background:var(--bg);overflow:hidden}
 .t3{top:71cqh;transform:rotate(-4deg)}.t3 .run{animation-duration:38s}
 @keyframes run{to{transform:translateX(-50%)}}
 /* 重なり順: 2本はキャラの後ろ、真ん中の1本だけキャラの前 */
-.t1,.t3{z-index:1}
+.t4,.t5{display:none}
+.stage:is([data-style="danger"],[data-style="cute"]) .t4,.stage:is([data-style="danger"],[data-style="cute"]) .t5{display:block}
+.t4{top:83cqh;transform:rotate(3deg)}.t4 .run{animation-duration:34s}
+.t5{top:80cqh;transform:rotate(-4deg);z-index:3}.t5 .run{animation-direction:reverse;animation-duration:30s}
+.stage[data-style="cute"] .t4{transform:rotate(2.5deg)}.stage[data-style="cute"] .t5{transform:rotate(-3deg)}
+.t1,.t3,.t4{z-index:1}
 .t2{z-index:3}
 .stage[data-style="cute"] .tapes{width:100cqw}
 .stage[data-style="cute"] .t1{transform:rotate(-5deg)}
@@ -520,6 +528,7 @@ body{margin:0;background:var(--bg);overflow:hidden}
   .tapes{width:100cqw}
   .t1{top:33cqh}.t2{top:44cqh}.t3{top:55cqh}
   .stage[data-style="danger"] .t1,.stage[data-style="cute"] .t1{top:29cqh}
+  .t4{top:66cqh}
   .giant{display:none}
   .brand{top:calc(var(--eh) + 9cqmin)}
   .wheel{top:24cqh;width:100cqw;height:34cqh}
@@ -552,6 +561,8 @@ body{margin:0;background:var(--bg);overflow:hidden}
     <div class="tape t1"><div class="run"></div></div>
     <div class="tape t2"><div class="run"></div></div>
     <div class="tape t3"><div class="run"></div></div>
+    <div class="tape t4"><div class="run"></div></div>
+    <div class="tape t5"><div class="run"></div></div>
   </div>
   <div class="petals" id="petals" aria-hidden="true"></div>
   <div class="planes" id="planes" aria-hidden="true"></div>
@@ -630,14 +641,14 @@ body{margin:0;background:var(--bg);overflow:hidden}
 
   /* スタイルごとの飾り文字 */
   var ST={
-    danger:{n:'危険',al:'▲ FILE OPEN',mq:'CONFIDENTIAL  ·  ACCESS GRANTED  ·  FILE OPEN  ·  ',tp:['RESTRICTED  ·  CONFIDENTIAL  ·  閲覧注意  ·  ','DO NOT CROSS  ·  CLASSIFIED  ·  立入禁止  ·  ','CAUTION  ·  TOP SECRET  ·  取扱注意  ·  ']},
-    cute:{n:'かわいい',al:'♥ HELLO',mq:'WELCOME  ♥  MY PROFILE  ♥  NICE TO MEET YOU  ♥  ',tp:['♥ KAWAII ♥ CUTE ♥ かわいい ♥ ','♥ SWEET ♥ YUMMY ♥ おいしい ♥ ','♥ HAPPY ♥ LOVE ♥ だいすき ♥ ']},
+    danger:{n:'危険',al:'▲ FILE OPEN',mq:'CONFIDENTIAL  ·  ACCESS GRANTED  ·  FILE OPEN  ·  ',tp:['RESTRICTED  ·  CONFIDENTIAL  ·  閲覧注意  ·  ','DO NOT CROSS  ·  CLASSIFIED  ·  立入禁止  ·  ','CAUTION  ·  TOP SECRET  ·  取扱注意  ·  ','KEEP OUT  ·  DANGER  ·  接近禁止  ·  ','WARNING  ·  AUTHORIZED ONLY  ·  関係者以外立入禁止  ·  ']},
+    cute:{n:'かわいい',al:'♥ HELLO',mq:'WELCOME  ♥  MY PROFILE  ♥  NICE TO MEET YOU  ♥  ',tp:['♥ KAWAII ♥ CUTE ♥ かわいい ♥ ','♥ SWEET ♥ YUMMY ♥ おいしい ♥ ','♥ HAPPY ♥ LOVE ♥ だいすき ♥ ','♥ SMILE ♥ DREAM ♥ ゆめかわ ♥ ','♥ PINK ♥ PURE ♥ きらきら ♥ ']},
     wa:{n:'和モダン',al:'● 開く',mq:'桜  ·  藍  ·  朱  ·  金  ·  PROFILE  ·  ',tp:['','','']},
     cyber:{n:'サイバー',al:'◢ ONLINE',mq:'SYSTEM ONLINE  //  NEURAL LINK  //  ACCESS GRANTED  //  ',tp:['// LOADING PROFILE // SYNC 100% // ','>> NEURAL LINK ESTABLISHED >> ','// ERROR 404 // SIGNAL LOST // ']},
     gothic:{n:'ゴシック',vert:true,al:'✝ NOCTURNE',mq:'MEMENTO MORI  ✝  NOCTURNE  ✝  REQUIEM  ✝  ',tp:['✝ MEMENTO MORI ✝ 血の契約 ✝ ',' ','✝ REQUIEM ✝ 永遠の眠り ✝ ']},
     retro:{n:'ゲーム',al:'▶ START',mq:'PRESS START  ★  INSERT COIN  ★  HI-SCORE  ★  ',tp:['★ PRESS START ★ INSERT COIN ★ ','♪ LEVEL UP ♪ NEW GAME ♪ ','▶ CONTINUE ▶ LOADING... ▶ ']},
     school:{n:'学園',st:true,al:'★ 登校',mq:'',tp:['A組','放課後','青春']},
-    prison:{n:'囚人',st:true,al:'NO. 0417',mq:'',tp:['','','']},
+    prison:{n:'マグショット',st:true,al:'NO. 0417',mq:'',tp:['','','']},
     alice:{n:'アリス',st:true,al:'♥ WONDERLAND',mq:"DRINK ME  ♥  EAT ME  ♠  I'M LATE  ♦  CURIOUSER  ♣  ",tp:['DRINK ME','女王の庭',"I'M LATE"]}
   };
   var ORDER=['danger','cute','wa','cyber','gothic','retro','school','alice','prison'];
@@ -705,7 +716,7 @@ body{margin:0;background:var(--bg);overflow:hidden}
       var x=0;
       var sc=(d===0?1.08:Math.max(.6,.9-a*.05))*fit;
       el.style.transform='translate('+x+'px,'+y+'px) translateY(-50%) rotate('+((cur==='danger'||cur==='cute')?(-4-ang*57.3*kk):0)+'deg) scale('+sc+','+(sc*Math.cos(ang))+')';
-      el.style.opacity=a>2.2?0:(a===0?1:(a<=1?.88:.5));
+      el.style.opacity=a>2.2?0:(cur==='prison'?1:(a===0?1:(a<=1?.88:.5)));
       el.style.zIndex=10-Math.round(a);
       el.style.pointerEvents=a>2.2?'none':'auto';
       el.classList.toggle('on',d===0);if(d===0)stage.setAttribute('data-ico',String(Array.prototype.indexOf.call(el.parentNode.children,el)%8));
@@ -889,17 +900,34 @@ body{margin:0;background:var(--bg);overflow:hidden}
   /* 操作 */
   var sy=null;
   var moved=false;
-  wheel.addEventListener('pointerdown',function(e){sy=e.clientY;moved=false});
+  var sx=0,downIt=null;
+  /* 指がメニューの隙間に落ちても、いちばん近い項目を選ぶ */
+  function nearItem(e){
+    var best=null,bd=1e9;
+    wheel.querySelectorAll('.item').forEach(function(el){
+      if(el.style.opacity==='0')return;
+      var r=el.getBoundingClientRect();if(r.height<2)return;
+      var d=Math.abs((r.top+r.bottom)/2-e.clientY);
+      if(d<bd){bd=d;best=el}
+    });
+    return bd<=Math.max(34,wheel.getBoundingClientRect().height*.1)?best:null;
+  }
+  wheel.addEventListener('pointerdown',function(e){
+    sy=e.clientY;sx=e.clientX;moved=false;
+    downIt=(e.target.closest&&e.target.closest('.item'))||null;
+  });
   wheel.addEventListener('pointermove',function(e){
     if(sy===null)return;
     var dd=e.clientY-sy;
-    if(Math.abs(dd)>=34){step(dd<0?1:-1);sy=e.clientY;moved=true}
+    if(Math.abs(dd)>=30){step(dd<0?1:-1);sy=e.clientY;moved=true}
   });
   wheel.addEventListener('pointerup',function(e){
-    if(sy===null)return;var dy=e.clientY-sy;sy=null;
+    if(sy===null)return;
+    var dy=e.clientY-sy,dx=e.clientX-sx;sy=null;
     if(moved)return;
-    if(Math.abs(dy)>14){step(dy<0?1:-1);return}
-    var it=e.target.closest&&e.target.closest('.item');if(it)select(+it.dataset.k);
+    if(Math.abs(dy)>22){step(dy<0?1:-1);return}
+    var it=downIt||(e.target.closest&&e.target.closest('.item'))||nearItem(e);
+    if(it)select(+it.dataset.k);
   });
   wheel.addEventListener('pointercancel',function(){sy=null});
   var wt=0;
@@ -1046,7 +1074,7 @@ body{margin:0;background:var(--bg);overflow:hidden}
     gothic:[['crimson','深紅','linear-gradient(135deg,#b3122b 50%,#c9a24b 50%)'],['violet','紫と銀','linear-gradient(135deg,#7b2cbf 50%,#c9cde6 50%)']],
     retro:[['rpg','RPG','linear-gradient(135deg,#1b2f9c 50%,#ffd800 50%)'],['mono','モノクロ','linear-gradient(135deg,#000 50%,#fff 50%)']],
     school:[['navy','ノート','linear-gradient(135deg,#1d2b53 50%,#f7f2e4 50%)']],
-    prison:[['record','収容記録','linear-gradient(135deg,#b3b8b7 50%,#e8590c 50%)']],
+    prison:[['black','黒','linear-gradient(135deg,#15181b 50%,#f2efe6 50%)'],['orange','オレンジ','linear-gradient(135deg,#e8590c 50%,#15181b 50%)']],
     alice:[['sky','空色','linear-gradient(135deg,#8fd0f5 50%,#fffdf6 50%)'],['cheshire','チェシャ猫','linear-gradient(135deg,#f6a5d4 50%,#a65ed8 50%)']]
   };
   var picked={};
@@ -1118,8 +1146,9 @@ body{margin:0;background:var(--bg);overflow:hidden}
       var ls=div('shade');ls.style.cssText='left:0;width:14cqmin;background:linear-gradient(90deg,rgba(0,0,0,.14),transparent)';
       var rs=div('shade');rs.style.cssText='left:calc(70cqw - 6cqmin);width:6cqmin;background:linear-gradient(90deg,transparent,rgba(0,0,0,.16))';
     }else if(st==='prison'){
-      [[13.2,'4\'0"'],[26.4,'5\'0"'],[39.6,'6\'0"'],[52.8,'7\'0"']].forEach(function(h){var d=div('hl');d.style.bottom=h[0]+'cqh';d.textContent=h[1]});
-      if(alp){alp.insertAdjacentHTML('beforeend','<div class="mugboard"><i>INMATE RECORD</i><b>NO.0417</b><i>2026.11.26</i></div>')}
+      for(var hi=0;hi<12;hi++){var inch=78-hi*2,ft=Math.floor(inch/12),iv=inch%12,y=22+hi*5.6;
+        var m=div('hm');m.style.top=y+'cqh';var l=div('hl');l.style.top=y+'cqh';l.textContent=ft+"'"+iv+'"';
+        if(hi<11){var n=div('hn');n.style.top=(y+2.8)+'cqh'}}
     }else if(st==='alice'){
       var ink='#24406b',RD='#c9283a';
       var PS={h:'M5 9C1 6 0 4 0 2.5C0 1 1.2 0 2.5 0C3.6 0 4.6.6 5 1.6C5.4.6 6.4 0 7.5 0C8.8 0 10 1 10 2.5C10 4 9 6 5 9Z',
