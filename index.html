@@ -342,9 +342,8 @@ body{margin:0;background:var(--bg);overflow:hidden}
 .portrait{pointer-events:none}
 .stage.editing .portrait{pointer-events:auto;cursor:grab;touch-action:none}
 .stage.editing #img{filter:drop-shadow(0 0 .5cqmin rgba(255,255,255,.95)) drop-shadow(0 0 1.6cqmin rgba(255,255,255,.55))}
-.tools{display:none;flex:1;align-items:center;gap:1.6cqmin;padding:0 2cqmin;min-width:0}
+.tools{display:none;position:absolute;inset:0;z-index:1;background:var(--top-bg);align-items:center;gap:1.6cqmin;padding:0 2cqmin;min-width:0}
 .stage.editing .tools{display:flex}
-.stage.editing .marq,.stage.editing .alert{display:none}
 .tbtn{font:700 max(11px,2.5cqmin)/1 var(--body);background:rgba(255,255,255,.94);color:#111;border:0;border-radius:99px;padding:.7cqmin 2.4cqmin;cursor:pointer;white-space:nowrap}
 .tbtn.on{background:#e8590c;color:#fff}
 .tbtn[hidden]{display:none}
@@ -666,6 +665,7 @@ body{margin:0;background:var(--bg);overflow:hidden}
     txt=String(txt).replace(/ /g,' ');
     var w=vert?stage.clientHeight*1.7:Math.max(stage.clientWidth,320)*1.7,s=txt,n=0;
     el.textContent=s;
+    if(!(vert?el.offsetHeight:el.offsetWidth))return;
     while((vert?el.offsetHeight:el.offsetWidth)<w&&n<150){s+=txt;n++;el.textContent=s}
     el.textContent=s+s;
   }
